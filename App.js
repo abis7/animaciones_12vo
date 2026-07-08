@@ -1,24 +1,58 @@
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, View } from 'react-native';
-import AnimacionRecapitulacion from './components/AnimacionRecapitulacion';
-import AnimacionLista from './components/animacionLista';
-import AnimacionTarea from './components/animacionTarea';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import HomeScreen from './screens/HomeScreen'
+import PerfilScreens from './screens/PerfilScreen';
+import ConfigScreen from './screens/ConfigScreen';
+
+const Stack = createNativeStackNavigator();
+
 export default function App() {
   return (
-    <View style={styles.container}>
-<AnimacionTarea/>
-    {/* <AnimacionLista/> */}
-    {/* <StatusBar style="auto" /> */}
-    {/* <AnimacionRecapitulacion></AnimacionRecapitulacion> */}
-    </View>
+    <SafeAreaProvider>
+      <NavigationContainer>
+        <Stack.Navigator
+          initialRouteName='Inicio' 
+          screenOptions={{
+            headerTitleAlign: 'center',
+            headerStyle: {
+              backgroundColor: '#F4511E',
+            },
+            headerTintColor: '#FFFFFF',
+          }}
+        >
+          {/* Pantalla de Inicio */}
+          <Stack.Screen
+            name='Inicio'
+            component={HomeScreen}
+            options={{
+              title: 'Menú principal',
+              headerStyle: {
+                backgroundColor: '#10B981',
+              },
+              headerTintColor: '#FFFFFF', 
+            }}
+          />
+
+          <Stack.Screen 
+            name='Mi Perfil' 
+            component={PerfilScreens} 
+            options={{ title: 'Mi Perfil' }}
+          />
+
+          <Stack.Screen 
+            name='Config' 
+            component={ConfigScreen} 
+            options={{ title: 'Configuración' }}
+          />
+
+        </Stack.Navigator>
+        <StatusBar style="auto" />
+      </NavigationContainer>
+    </SafeAreaProvider>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  }
-});
+const styles = StyleSheet.create({});
